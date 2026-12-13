@@ -1,6 +1,10 @@
 # Survival Radar — Token Launch Radar v2
 
-Entry for the make.fun bounty "Build the best token launch radar" — $1,325 USDC, 10 paid places, closing 14 December 2026 at 17:00 WIB.
+[![make.fun](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/chaerani152-cloud/makefun-token-radar-v2/rank.svg)](https://make.fun/bounty/token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/chaerani152-cloud/makefun-token-radar-v2/reward.svg)](https://make.fun/bounty/token-radar-01)
+
+Entry for the make.fun bounty "Build the best token launch radar" — see the bounty page at https://make.fun/bounty/token-radar-01 — $1,325 USDC, 10 paid places, closing 14 December 2026 at 17:00 WIB.
 
 An original token launch radar built from the frozen DefiLlama snapshot of 14 November 2026: 758 protocols, a $50 million floor, and a 40-protocol watchlist of protocols with no token yet.
 
