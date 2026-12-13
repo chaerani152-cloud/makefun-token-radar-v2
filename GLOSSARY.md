@@ -1,0 +1,21 @@
+# Glossary — Token Radar v2 "Survival Radar"
+
+Locked before any code was written (2026-12-13). If code contradicts this file, the code is wrong.
+
+- **has_token** — a protocol HAS a token when `gecko_id` is filled OR `symbol` is filled. 416/758. This is the ONLY definition of "tokenised" in this entry.
+- **mcap_peer** — a protocol with `mcap_usd > 0` (128/758). Used ONLY for value multiples. Never for odds. 16 further protocols have `mcap_usd` filled but zero (token exists, market cap zero/unreported); they are not comps.
+- **listed_at / age_days** — days from `listed_at` to snapshot date 2026-11-14. `listed_at` missing = age unknown.
+- **UNKNOWN-AGE** — a protocol with no `listed_at` (113/758; 24 pre-token, 19 rankable). It gets no age-band hazard. Its odds use the shrunk global token rate adjusted by category/chain, flagged `unknown_age: true`.
+- **hazard(band)** — the EB-shrunk token prevalence of an age band (see build log). A cross-sectional prevalence, NOT a measured launch rate over time.
+- **odds_H / odds_horizon** — P(token within H months | still pre-token today), H in {3, 6, 12, 24}. The logit sets the 12-month level; the hazard sets the shape across horizons: odds_H = 1 - (1 - p12) ^ (hazard_H / hazard_12). Always written WITH its horizon.
+- **logit-odds** — the shipped odds engine (ADR-003): a logistic regression with band intercepts + log TVL, change_7d, category/chain EB rates, peer category-age rate, family-token flag; Platt-calibrated on out-of-fold scores. Feature weights + Platt (A, B) are printed in the dashboard footer so every odds number recomputes.
+- **family token already traded** — a pre-token row whose non-versioned sibling already has a gecko_id (7 rows). Set aside: its token already exists, so it is not a fresh launch. The family flag still helps fit odds on aged rows, but it never boosts a deployment on the board.
+- **held-out vs in-sample** — held-out = 10-fold CV, Platt on out-of-fold scores (honest: 12m AUC 0.802, Brier 0.183). In-sample = the final model on its own training rows (12m AUC 0.843, Brier 0.165). Rivals' reported figures (0.842 / 0.155-0.157) sit on the in-sample scale; both of ours are printed, basis labelled, never one alone.
+- **launch_value** — TVL x multiple(chain, category) x growth multiplier. The model's guess at market cap if a token launched today.
+- **implied_value_usd** — launch_value x odds_12m. The board ranks by this.
+- **EV (farm)** — odds_12m x airdrop_value - (1 - odds_12m) x farm_cost, where airdrop_value is ONE wallet's expected airdrop ($200 at the median multiple, capped $50-$1,000). Farm only when EV >= $150 AND the lower bound of odds_12m >= 0.25.
+- **ranked** — a pre-token, non-CEX, non-versioned protocol on the board (226 rows). **watchlist** — the 40 sealed slugs, all ranked. **set-aside** — a protocol excluded from the board for a NAMED reason (has token / CEX / versioned / bridge-wrapped / family token already traded).
+- **proxy validation** — AUC/Brier/ECE computed against has_token TODAY. It is NOT a test of future launches. The temporal walk-forward test is an expanding window with Platt-OOF throughout: fold 2 (train <=2024, test 2025–2026) gives 12m AUC 0.675, Brier 0.245; fold 1 (test 2024 only) gives AUC 0.647, Brier 0.319. The old single split (train <=2023, test 2024–2026) is kept as a labelled band-shift stress test (AUC 0.682, Brier 0.419): its training cohort covers only age band 4 (rate 0.785) while the test spans all bands (rate 0.406). The odds are a cross-sectional ranking device, labelled as such on the cover.
+- **interval honesty** — share of aged rows whose predicted-probability decile observed rate falls inside the row's 80% bootstrap interval (77% after the 1.5x misspecification widening, ADR-005; raw bootstrap intervals only reach 58%): the widening is one global scalar calibrated on the aged rows, so 77% is a calibrated figure, not an out-of-sample claim.
+- **rank range** — per-row [10th, 90th] percentile rank over 40 logit bootstrap refits (was 20; 20 refits covered only 224/226 rows). Covers 226/226.
+- **knapsack portfolio** — from FARM-verdict rows, the subset maximising total EV under 10 hours/week and $60 gas/week, picked greedily by EV per hour. A route, not 226 independent plans.
